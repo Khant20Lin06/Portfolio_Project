@@ -1,0 +1,624 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+
+<!-- tmp banner area start -->
+    <div class="rpp-banner-three-area">
+        <div class="container">
+            <div class="banner-three-main-wrapper">
+                <div class="row">
+                    <div class="col-lg-4">
+{% for i in mainSlider %}
+                        <div class="inner">
+                            <span class="sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">{{ i.into|safe }}</span>
+                            <h1 class="title tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.name|safe }}</h1>
+                            <div class="button-area-banner-three tmp-scroll-trigger tmp-fade-in animation-order-3">
+                                <a class="tmp-btn hover-icon-reverse radius-round" href="portfolio-details.html">
+                                    <span class="icon-reverse-wrapper">
+                                        <span class="btn-text">{{ i.thm_text|safe }}</span>
+                                    <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                    <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+{% endfor %}
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="banner-right-content">
+{% for i in mainSlider %}
+                            <div class="about-me tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                <h3 class="title">{{ i.title|safe }}</h3>
+                                <p class="para tmp-title-split">{{ i.description|safe }}</p>
+                            </div>
+                            <div class="find-me-on mt--40 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                                <h2 class="find-me-on-title">{{ i.tag|safe }}</h2>
+{% endfor %}
+                                <div class="social-link banner">
+{% for i in socialIcon %}
+                                    <a href="{{ i.thm_btn.url }}"><i class="{{ i.thm_text }}"></i></a>
+{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+{% for i in mainSlider %}
+                <div class="bg-benner-img-three">
+                    <img class="tmp-scroll-trigger tmp-zoom-in animation-order-2" src="{{ i.image.url }}" alt="banner-img-3">
+                </div>
+                <h2 class="texts-one up-down-2">{{ i.position1|safe }}</h2>
+                <h2 class="texts-two up-down">{{ i.position2|safe }}</h2>
+{% endfor %}
+            </div>
+        </div>
+    </div>
+<!-- tmp banner area end -->
+
+<!-- Tpm Service Area Start -->
+    <section class="service-area tmp-section-gap">
+        <div class="container">
+            <div class="row justify-content-center">
+{% for i in serviceProject %}
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="service-card-v1 tmp-scroll-trigger tmp-fade-in animation-order-1 tmp-link-animation">
+                        <div class="service-card-icon">
+                            <i class="{{ i.icon|safe }}"></i>
+                        </div>
+                        <h4 class="service-title"><a href="service-details.html">{{ i.title|safe }}</a></h4>
+                        <p class="service-para">{{ i.project|safe }} Projects</p>
+                    </div>
+                </div>
+{% endfor %}
+            </div>
+        </div>
+    </section>
+<!-- Tpm Service Area End -->
+
+<!-- Tpm Counter Area Start -->
+    <section class="counter-area">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-lg-6 col-xl-6 col-xxl-6">
+{% for i in experience %}
+                    <div class="year-of-expariance-wrapper bg-blur-style-one tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="year-expariance-wrap">
+                            <!-- <h2 class="year-number"><span class="counter">25 </span> </h2> -->
+                            <h2 class="counter year-number"><span class="odometer" data-count="{{ i.experience|safe }}">00</span>
+                            </h2>
+                            <h3 class="year-title">{{ i.title|safe }}</h3>
+                        </div>
+                        <p class="year-para">{{ i.description|safe }}</p>
+                    </div>
+{% endfor %}
+                </div>
+                <div class="col-12 col-lg-6 col-xl-6 col-xxl-6">
+                    <div class="counter-area-right-content">
+                        <div class="row g-5">
+{% for i in serviceRate %}
+                            <div class="col-lg-6 col-sm-6 col-12">
+                                <div class="counter-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <h3 class="counter counter-title"><span class="odometer" data-count="{{ i.rate1|safe }}">00</span>{{ i.rate2|safe }}
+                                    </h3>
+                                    <p class="counter-para">{{ i.title|safe }}</p>
+                                </div>
+                            </div>
+{% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Tpm Counter Area End -->
+
+<!-- Tpm Latest Service Area Start -->
+    <section class="latest-service-area tmp-section-gapTop">
+        <div class="container">
+{% for i in latestService %}
+            <div class="section-head mb--60">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Latest Service</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title|safe }}</h2>
+                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3"> {{ i.description|safe }} </p>
+            </div>
+{% endfor %}
+            <div class="row">
+                <div class="col-lg-6">
+{% for i in serviceCard %}
+                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <h2 class="service-card-num"><span>{{ i.num|safe }}</span>{{ i.title|safe }}</h2>
+                        <p class="service-para">{{ i.description|safe }}</p>
+                    </div>
+{% endfor %}
+                </div>
+                <div class="col-lg-6">
+{% for i in latestService %}
+                    <div class="service-card-user-image">
+                        <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{{ i.image.url }}" alt="latest-user-image">
+                    </div>
+{% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Tpm Latest Service Area End -->
+
+<!-- tmp skill area start -->
+    <div class="tmp-skill-area tmp-section-gapTop">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="progress-wrapper">
+                        <div class="content">
+                            <h2 class="custom-title mb--30 tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                Frontend Dev Skill <span><img src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span>
+                            </h2>
+                            <!-- Start Single Progress Charts -->
+{% for i in fSkill %}
+                            <div class="progress-charts">
+                                <h6 class="heading heading-h6">
+                                    {{ i.name }}</h6>
+                                <div class="progress">
+                                    <div class="progress-bar wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay=".3s" role="progressbar" style="width: {{ i.percentage }}%; visibility: visible; animation-duration: 0.5s; animation-delay: 0.3s; animation-name: fadeInLeft;" aria-valuenow="{{ i.percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                        <span class="percent-label">{{ i.percentage }}</span>
+                                    </div>
+                                </div>
+                            </div>
+{% endfor %}
+                            <!-- End Single Progress Charts -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="progress-wrapper">
+                        <div class="content">
+                            <h2 class="custom-title mb--30 tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                Backend Dev Skill <span><img src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span>
+                            </h2>
+                            <!-- Start Single Progress Charts -->
+{% for i in bSkill %}
+                            <div class="progress-charts">
+                                <h6 class="heading heading-h6">
+                                    {{ i.name }}</h6>
+                                <div class="progress">
+                                    <div class="progress-bar wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay=".3s" role="progressbar" style="width: {{ i.percentage }}%; visibility: visible; animation-duration: 0.5s; animation-delay: 0.3s; animation-name: fadeInLeft;" aria-valuenow="{{ i.percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                        <span class="percent-label">{{ i.percentage }}</span>
+                                    </div>
+                                </div>
+                            </div>
+{% endfor %}
+                            <!-- End Single Progress Charts -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- tmp skill area end -->
+
+<!-- Tpm Education Experience Area Start -->
+    <section class="education-experience tmp-section-gapTop">
+        <div class="container">
+            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Education <span><img src="{% static 'assets/images/custom-line/custom-line.png' %}"
+                        alt="custom-line"></span>
+            </h2>
+            <div class="row g-5">
+{% for i in education %}
+                <div class="col-lg-6 col-sm-6">
+                    <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <h4 class="edu-sub-title">{{ i.title }}</h4>
+                        <h2 class="edu-title">{{ i.year }}</h2>
+                        <p class="edu-para">{{ i.description }}</p>
+                    </div>
+                </div>
+{% endfor %}
+            </div>
+            <div class="experiences-wrapper v2">
+                <div class="row">
+{% for i in experienceImage %}
+                    <div class="col-lg-6">
+                        <div class="experiences-wrap-right-content">
+                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{{ i.image.url }}" alt="expert-img">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="experiences-wrap-left-content">
+
+                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">{{ i.title }} <span><img
+                            src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
+{% endfor %}
+{% for i in jobExperience %}
+                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                <p class="ex-subtitle">{{ i.tag }}</p>
+                                <h2 class="ex-name">{{ i.title }}</h2>
+                                <h3 class="ex-title">{{ i.position }}</h3>
+                                <p class="ex-para">{{ i.description }}</p>
+                            </div>
+{% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Tpm Education Experience Area End -->
+
+<!-- Tpm Our Supported Company Area Start -->
+    <div class="our-supported-company-area tmp-section-gap">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-1.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-2">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-2.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-3">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-3.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-4">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-4.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-5">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-5.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-6">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-6.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-7">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-7.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-8">
+                        <img src="{% static 'assets/images/our-supported-company/company-logo-8.svg' %}" alt="Reeni - Personal Portfolio HTML Template">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Tpm Our Supported Company Area End -->
+
+    <div class="tpm-custom-box-bg">
+        <!-- Tpm Latest Portfolio Area Start -->
+        <div class="latest-portfolio-area custom-column-grid">
+            <div class="container">
+                <div class="section-head mb--60">
+{% for i in portfolio %}
+                    <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <span class="subtitle">{{ i.tag1 }}</span>
+                    </div>
+                    <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title1 }}</h2>
+                    <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">{{ i.description }}</p>
+{% endfor %}
+                </div>
+                <div class="row">
+{% for i in webProject %}
+                    <div class="col-lg-6 col-md-6">
+                        <div class="latest-portfolio-card tmp-hover-link tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="portfoli-card-img">
+                                <div class="img-box v2">
+                                    <a href="project-details.html">
+                                        <img class="img-primary hidden-on-mobile" src="{{ i.image.url }}" alt="Blog Thumbnail">
+                                        <img class="img-secondary" src="{{ i.image.url }}" alt="BLog Thumbnail">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="portfolio-card-content-wrap">
+                                <div class="content-left">
+                                    <h3 class="portfolio-card-title"><a class="link" href="project-details.html">{{ i.title }}</a>
+                                    </h3>
+                                    <p class="portfoli-card-para">{{ i.position }}</p>
+                                </div>
+                                <a href="project-details.html" class="tmp-arrow-icon-btn">
+                                    <div class="btn-inner">
+                                        <i class="tmp-icon fa-solid fa-arrow-up-right"></i>
+                                        <i class="tmp-icon-bottom fa-solid fa-arrow-up-right"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+{% endfor %}
+                </div>
+            </div>
+        </div>
+        <!-- Tpm Latest Portfolio Area End -->
+
+
+        <!-- Tpm My Skill Area Start -->
+        <section class="my-skill tmp-section-gapTop">
+            <div class="container">
+                <div class="section-head text-align-left mb--60">
+{% for i in portfolio %}
+                    <div class="section-sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <span class="subtitle">{{ i.tag2 }}</span>
+                    </div>
+                    <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title2|safe }}</h2>
+{% endfor %}
+                </div>
+                <div class="services-widget v1">
+{% for i in skill %}
+                    <div class="service-item current tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="my-skill-card">
+                            <div class="card-icon">
+                                <i class="{{ i.icon }}"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3 class="main-title">{{ i.title }}</h3>
+                                <p class="sub-title">{{ i.sub }}</p>
+                            </div>
+                            <p class="card-para">{{ i.description }}</p>
+                            <a href="#" class="read-more-btn">Read More <span class="read-more-icon"><i
+                        class="fa-solid fa-angle-right"></i></span></a>
+                        </div>
+                        <button class="service-link modal-popup"></button>
+                    </div>
+{% endfor %}
+                    <div class="active-bg wow fadeInUp mleave"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Tpm My Skill Area End -->
+    </div>
+
+<!-- Tpm My Price plan Start -->
+    <section class="our-price-plan-area tmp-section-gapTop">
+        <div class="container">
+            <div class="section-head mb--50">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">My Price plan</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Enhancing Collaboration <br> between Remote</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="price-plan-card tmponhover blur-style-two tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <span class="price-sub-title">Starter</span>
+                        <h3 class="main-price">$ 5.00</h3>
+                        <p class="per-month">Per Month</p>
+                        <div class="check-box">
+                            <ul>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">5 Social Media Account</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">Free Platform Access</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">24/7 Customer Support</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tmp-button-here">
+                            <a class="tmp-btn hover-icon-reverse btn-border btn-md radius-round" href="contact.html">
+                                <span class="icon-reverse-wrapper">
+                    <span class="btn-text">Get Started</span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                    <div class="price-plan-card tmponhover blur-style-two active">
+                        <span class="price-sub-title">Basic</span>
+                        <h3 class="main-price">$ 230.00</h3>
+                        <p class="per-month">Per Month</p>
+                        <div class="check-box">
+                            <ul>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">5 Social Media Account</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">Free Platform Access</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">Marketing Platform</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">24/7 Customer Support</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">Life time support</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tmp-button-here">
+                            <a class="tmp-btn hover-icon-reverse btn-md radius-round" href="contact.html">
+                                <span class="icon-reverse-wrapper">
+                    <span class="btn-text">Get Started</span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="price-plan-card tmponhover blur-style-two tmp-scroll-trigger tmp-fade-in animation-order-3">
+                        <span class="price-sub-title">Premium</span>
+                        <h3 class="main-price">$ 45.00</h3>
+                        <p class="per-month">Per Month</p>
+                        <div class="check-box">
+                            <ul>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">5 Social Media Account</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">Free Platform Access</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="check-box-item">
+                                        <div class="box-icon">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </div>
+                                        <p class="box-para">24/7 Customer Support</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tmp-button-here">
+                            <a class="tmp-btn hover-icon-reverse btn-border btn-md radius-round" href="contact.html">
+                                <span class="icon-reverse-wrapper">
+                    <span class="btn-text">Get Started</span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                <span class="btn-icon"><i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Tpm My Price plan End -->
+
+<!-- Tpm Testimonial Area Start -->
+    <section class="testimonial-area tmp-section-gapTop">
+        <div class="container">
+            <div class="section-head mb--50">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Our Testimonial</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Enhancing Collaboration <br> between Remote</h2>
+            </div>
+            <div class="row g-5">
+                <!-- Start Single Testimonial  -->
+
+                <div class="col-lg-12">
+                    <div class="swiper-testimonials-area-wrapper-card">
+                        <div class="swiper swiper-testimonials-2">
+                            <div class="swiper-wrapper">
+{% for i in testimonial %}
+                                <div class="swiper-slide">
+                                    <div class="testimonial-card tmponhover style-2 tmp-scroll-trigger animation-order-1">
+                                        <div class="content">
+                                            <div class="testimonital-icon">
+                                                <img src="{% static 'assets/images/icons/quote.svg' %}" alt="testimonial-icon">
+                                            </div>
+                                            <h2 class="text-doc">{{ i.description }}</h2>
+                                            <h3 class="card-title">{{ i.title }}</h3>
+                                            <p class="card-para">{{ i.position }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+{% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End Single Testimonial  -->
+
+            </div>
+        </div>
+    </section>
+<!-- Tpm Testimonial Area End -->
+
+<!-- Tpm Blog and news Area Start -->
+    <section class="blog-and-news-are tmp-section-gap">
+        <div class="container">
+            <div class="section-head mb--50">
+{% for i in news %}
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">{{ i.tag }}</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title|safe }}</h2>
+{% endfor %}
+            </div>
+            <div class="row">
+{% for i in blog %}
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="blog-card tmp-hover-link tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="img-box">
+                            <a href="blog-details.html">
+                                <img class="img-primary hidden-on-mobile" src="{{ i.image.url }}" alt="Blog Thumbnail">
+                                <img class="img-secondary" src="{{ i.image.url }}" alt="BLog Thumbnail">
+                            </a>
+                            <ul class="blog-tags">
+                                <li><span class="tag-icon"><i class="fa-regular fa-user"></i></span>{{ i.tag }}</li>
+                                <li><span class="tag-icon"><i class="fa-solid fa-calendar-days"></i></span>{{ i.date }}</li>
+                            </ul>
+                        </div>
+                        <div class="blog-content-wrap">
+                            <h3 class="blog-title v2"><a class="link" href="blog-details.html">{{ i.title }}</a></h3>
+                            <a href="blog-details.html" class="read-more-btn v2">Read More <span
+                    class="read-more-icon"><i class="fa-solid fa-angle-right"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+{% endfor %}
+            </div>
+        </div>
+    </section>
+<!-- Tpm Blog and news Area End -->
+
+{% endblock %}
