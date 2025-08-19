@@ -26,12 +26,13 @@ SECRET_KEY = 'django-insecure-z4=93nj8l5c5zybkukeb9&iv4^a*%zmp^7%h3r(!pcq(&9zb)b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

@@ -4,8 +4,8 @@ from .models import *
 # Create your views here.
 
 def HomePage(request):
-    mainSlider = MainSliderModel.objects.all()
-    socialIcon = SocialIconModel.objects.all()
+    mainSlider = MainSliderModel.objects.all()[:1]
+    socialIcon = SocialIconModel.objects.all()[:4]
     serviceProject = ServiceProjectModel.objects.all()
     experience = ExperienceModel.objects.all()
     serviceRate = ServiceRateModel.objects.all()
