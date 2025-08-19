@@ -74,10 +74,9 @@
                         <div class="tmp-header-right">
                             <div class="social-share-wrapper d-none d-md-block">
                                 <div class="social-link">
-                                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+{% for i in socialIcon %}
+                                    <a href="{{ i.thm_btn }}"><i class="{{ i.thm_text }}"></i></a>
+{% endfor %}
                                 </div>
                             </div>
                             <div class="actions-area">
@@ -111,21 +110,23 @@
                     </div>
                 </div>
                 <div class="content-wrapper">
+{% for i in sidebar %}
                     <div class="image-area-feature">
                         <a href="index.html">
-                            <img src="{% static 'assets/images/logo/man.png' %}" alt="personal-logo">
+                            <img src="{{ i.image.url }}" alt="personal-logo">
                         </a>
                     </div>
-                    <h5 class="title mt--30">Freelancer delivering exceptional Webflow, and Next.js solutions.</h5>
-                    <p class="disc">I am a skilled freelancer specializing in Webflow development, Figma design, and Next.js projects. I deliver creative, dynamic, and user-centric web solutions.
-                    </p>
+                    <h5 class="title mt--30">{{ i.title }}</h5>
+                    <p class="disc">{{ i.description }}</p>
+{% endfor %}
                     <div class="short-contact-area">
+{% for i in contact %}
                         <!-- single contact information -->
                         <div class="single-contact">
                             <i class="fa-solid fa-phone"></i>
                             <div class="information tmp-link-animation">
                                 <span>Call Now</span>
-                                <a href="#" class="number">+92 (8800) - 98670</a>
+                                <a href="#" class="number">{{ i.phone }}</a>
                             </div>
                         </div>
                         <!-- single contact information end -->
@@ -135,7 +136,7 @@
                             <i class="fa-solid fa-envelope"></i>
                             <div class="information tmp-link-animation">
                                 <span>Mail Us</span>
-                                <a href="#" class="number">example@info.com</a>
+                                <a href="#" class="number">{{ i.gmail }}</a>
                             </div>
                         </div>
                         <!-- single contact information end -->
@@ -145,19 +146,19 @@
                             <i class="fa-solid fa-location-crosshairs"></i>
                             <div class="information tmp-link-animation">
                                 <span>My Address</span>
-                                <span class="number">66 Broklyant, New York 3269</span>
+                                <span class="number">{{ i.location }}</span>
                             </div>
                         </div>
                         <!-- single contact information end -->
+{% endfor %}
                     </div>
                     <!-- social area start -->
                     <div class="social-wrapper mt--20">
                         <span class="subtitle">find with me</span>
                         <div class="social-link">
-                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+{% for i in socialIcon %}
+                            <a href="{{ i.thm_btn }}"><i class="{{ i.thm_text }}"></i></a>
+{% endfor %}
                         </div>
                     </div>
                     <!-- social area end -->
@@ -246,10 +247,9 @@
                 <div class="social-wrapper mt--40">
                     <span class="subtitle">find with me</span>
                     <div class="social-link">
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+{% for i in socialIcon %}
+                        <a href="{{ i.thm_btn }}"><i class="{{ i.thm_text }}"></i></a>
+{% endfor %}
                     </div>
                 </div>
                 <!-- social area end -->

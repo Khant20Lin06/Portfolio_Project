@@ -36,7 +36,7 @@ class ServiceProjectModel(models.Model):
 
 class ExperienceModel(models.Model):
     id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
-    experience = models.FloatField()
+    experience = models.CharField(max_length=10, blank=True)
     title = models.CharField(max_length=100, blank=True)
     description = models.CharField(max_length=500, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -69,14 +69,14 @@ class ServiceCardModel(models.Model):
 class SkillModel(models.Model):
     id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     name = models.CharField(max_length=100, blank=True)
-    percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    percentage = models.DecimalField(max_digits=5, decimal_places=0, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
 class BSkillModel(models.Model):
     id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     name = models.CharField(max_length=100, blank=True)
-    percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    percentage = models.DecimalField(max_digits=5, decimal_places=0, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -158,5 +158,20 @@ class BlogModel(models.Model):
     tag = models.CharField(max_length=100, blank=True)
     date = models.CharField(max_length=100, blank=True)
     image = models.ImageField(upload_to='blog')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+class SidebarModel(models.Model):
+    id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    title = models.CharField(max_length=100, blank=True)
+    description = models.CharField(max_length=300, blank=True)
+    image = models.ImageField(upload_to='sidebar')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+class ContactModel(models.Model):
+    id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    gmail = models.CharField(max_length=100, blank=True)
+    location = models.CharField(max_length=100, blank=True)
+    phone = models.CharField(max_length=100, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

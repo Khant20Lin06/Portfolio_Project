@@ -21,4 +21,6 @@ admin.site.register(WebSkillModel)
 admin.site.register(TestimonialModel)
 admin.site.register(NewsModel)
 admin.site.register(BlogModel)
+admin.site.register(SidebarModel)
+admin.site.register(ContactModel)
 

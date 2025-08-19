@@ -23,6 +23,8 @@ def HomePage(request):
     testimonial = TestimonialModel.objects.all()
     news = NewsModel.objects.all()
     blog = BlogModel.objects.all()
+    sidebar = SidebarModel.objects.all()
+    contact = ContactModel.objects.all()
     context = {
         'mainSlider' : mainSlider,
         'socialIcon' : socialIcon,
@@ -43,5 +45,7 @@ def HomePage(request):
         'testimonial' : testimonial,
         'news' : news,
         'blog' : blog,
+        'sidebar' : sidebar,
+        'contact' : contact,
     }
     return render(request,'index.html',context)
